@@ -4,8 +4,8 @@ This aims to pool resources on reverse engineering and developing for the Arcade
 
 This is all very early days but the idea is that we can collect all the key information into a few concise wiki pages over time.
 
-[Hardware](https://github.com/padraigfl/awesome-arcade-coder/wiki/Hardware): what it can do and general electronics specifics: 
+[Hardware](https://github.com/padraigfl/awesome-arcade-coder/wiki/Hardware): what it can do and how it does it, which pins are connected to what, etc
 
-[details on original firmware's lost software](https://github.com/padraigfl/awesome-arcade-coder/wiki/iOS-app) which the device required to run)
+[details on original firmware's lost software](https://github.com/padraigfl/awesome-arcade-coder/wiki/iOS-app) which the device required to run
 
 [Programming custom software](https://github.com/padraigfl/awesome-arcade-coder/wiki/Programming): Also the [CircuitPython](https://github.com/padraigfl/awesome-arcade-coder/wiki/CircuitPython) page, we can try and aggregate things more cleanly later
