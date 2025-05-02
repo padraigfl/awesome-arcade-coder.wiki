@@ -1,15 +1,17 @@
+This page covers details around how the hardware itself operates; please add details relating to the specific components, optimal timings and how the hardware operates here.
+
 TODO:
 - circuit diagrams: you can find KiCad sketches available at https://github.com/ColdFerrin/twsu-arcade-coder-pcb
 - details on specifics for optimisations (e.g. brightness control, how many buttons can be pressed at once)
 - a full breakdown of the input tracking process: @jake-walker has some great work done on this for single button input tracking at https://jake-walker.github.io/rs-arcade-coder/hardware/buttons/
-- how to connect to a computer (see [this page](https://github.com/padraigfl/awesome-arcade-coder/wiki/Programming#programming-reset-hack) for some details currently)
+- how to connect to a computer (see [this page](https://github.com/padraigfl/awesome-arcade-coder/wiki/Programming#programming-reset-hack) for some details currently
 
 ## Features
 
 - 144 RGB individually addressable LEDs
 - 144 membrane buttons
 - Accelerometer
-- ESP32 microcontroller (capable of bluetooth and wifi)
+- ESP32-WROOM-32D microcontroller (capable of bluetooth and wifi; if you don't know this microcontroller it's worth looking up what it can do)
 - 1 digital button
 - 2 rear status LEDs
 - LiPo battery (charged via USB-C port)
@@ -236,6 +238,8 @@ Here is a rough approximation of the board layout following a format of ChannelN
 | 36   | Analog button data for rows 2 and 8                     |
 | 39   | Analog button data for rows 1 and 7                     |
 
+LEDs 12-15 appear to be unused so could be utilised if you want to add extra functionality. Pins 26 and 27 could be used for multiple i2c devices as well.
+
 ## LED rendering
 
 LED data is passed in in batches of 9 bytes at a time for each multiplexed channel. The data is passed into the daisy chained shift registers in the following format:
@@ -333,12 +337,27 @@ LED data is passed in in batches of 9 bytes at a time for each multiplexed chann
   </tr>
 </table>
 
-Brightness would be handled via PWM
+This 9 byte array being passed through the shift registers would result in LED 11 being green and all other LEDs remaining off
+```
+0b01111111,
+0b11111111,
+0b11111111,
+0b11111111,
+0b11111111,
+0b11111111,
+0b11111111,
+0b11111111,
+0b11111111
+```
+
+Brightness can be handled via PWM, this has not been thoroughly investigated yet but shouldn't be anything out of the ordinary
 
 ## Button input handling
 
-Button inputs are logged via the 6 input pins and some kind of circuit logic.
+Button inputs are logged via the 6 input pins and some kind of circuit logic with resistors.
 Via the 6 input pins it's possible to derive how many buttons in a group are pressed; combining this with a scan of a row with a single red pixel it's possible to spot pressed buttons via a deviation in the voltage logic. This was figured out somewhat flukily but can be seen in action via the `isButtonPressed` function [here](https://github.com/padraigfl/twsu-arcade-coder-esp32/blob/8c61137303c8fc7d3fa759624aabda9a7d6cbe24/src/TWSUArcadeCoder.cpp#L250).
+
+It's significantly simpler to determine button presses if you assume only one button is pushed at a time.
 
 ## Accelerometer
 
