@@ -1,6 +1,12 @@
+## Software only solution
+
+If your objective is for the board to do something similar to its original intentions this is likely the most promising route. Via [LightyCoderDoodad](https://github.com/diggedypomme/LightyCoderDoodad/) it is possible to interface with the board directly via another device. So far work has focused on directly painting to the display and transmitting JS scripts to build out games.
+
+If you wish to go beyond the scope of the original intentions of the board it is likely you will need to open it up and connect to a computer.
+
 ## Connecting to a computer
 
-The board does not seem to have any data connections on the USB port so it must be programmed via the UART connections.
+The board does not seem to have any data connections on the USB port so it must be programmed via the UART connections. 
 
 The board also does not contain the circuitry to automatically go into programming mode. This can be done manually by shorting the GPIO0 pin (located at the bottom of the left edge) to ground. This only needs to be done for a short time while the board is turned on.
 
